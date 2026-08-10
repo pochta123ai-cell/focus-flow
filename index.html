@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Flow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Focus&nbsp;Flow</h1>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="streak-count">0</span>
+          <span class="stat-label">day streak 🔥</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="today-count">0</span>
+          <span class="stat-label">sessions today</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="card timer-card">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="work">Focus</button>
+        <button class="mode-tab" data-mode="short">Short Break</button>
+        <button class="mode-tab" data-mode="long">Long Break</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg viewBox="0 0 200 200" class="ring">
+          <circle class="ring-track" cx="100" cy="100" r="90" />
+          <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="90" />
+        </svg>
+        <div class="ring-center">
+          <div class="time" id="time-display">25:00</div>
+          <div class="current-task" id="current-task-label">No task selected</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="reset-btn" title="Reset">↺</button>
+        <button class="btn btn-primary" id="start-btn">Start</button>
+        <button class="btn btn-secondary" id="skip-btn" title="Skip">⏭</button>
+      </div>
+    </main>
+
+    <section class="card tasks-card">
+      <h2>Tasks</h2>
+      <form id="task-form" class="task-form">
+        <input type="text" id="task-input" placeholder="What are you working on?" autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-small">Add</button>
+      </form>
+      <ul id="task-list" class="task-list"></ul>
+      <p class="empty-hint" id="empty-hint">Add a task, then click it to focus on it.</p>
+    </section>
+  </div>
+
+  <div class="celebrate" id="celebrate"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
